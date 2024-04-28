@@ -31,6 +31,13 @@ async function run() {
         const CategoriesItemsCollection = client.db('assignment_10').collection('subcategoryItem');
         const SubCategoriesItemsCollection = client.db('assignment_10').collection('subcategory');
 
+        // for Sub categories item
+        app.get('/subcategory', async (req, res) => {
+            const cursor = SubCategoriesItemsCollection.find();
+            const result = await cursor.toArray();
+            res.send(result);
+        })
+
         // for craft categories item
         app.get('/categoriesItems', async (req, res) => {
             const cursor = CategoriesItemsCollection.find();
