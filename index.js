@@ -29,6 +29,7 @@ async function run() {
         const itemsCollection = client.db('assignment_10').collection('items');
         const CraftItemsCollection = client.db('assignment_10').collection('craftItem');
         const CategoriesItemsCollection = client.db('assignment_10').collection('subcategoryItem');
+        const SubCategoriesItemsCollection = client.db('assignment_10').collection('subcategory');
 
         // for craft categories item
         app.get('/categoriesItems', async (req, res) => {
