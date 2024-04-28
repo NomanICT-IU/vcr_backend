@@ -67,6 +67,14 @@ async function run() {
         })
 
 
+        // for single subcategory dat
+        app.get('/subcategory/:id', async (req, res) => {
+            const id = req.params.id;
+            const query = { _id: new ObjectId(id) }
+            const result = await SubCategoriesItemsCollection.findOne(query);
+            res.send(result);
+        })
+
         // for single craft item
         app.get('/craftItems/:id', async (req, res) => {
             const id = req.params.id;
