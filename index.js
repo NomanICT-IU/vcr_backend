@@ -4,7 +4,7 @@ require('dotenv').config();
 const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
 const app = express();
 const port = process.env.PORT || 5000;
-
+ 
 // middleware
 app.use(cors());
 app.use(express.json());
@@ -24,11 +24,18 @@ const client = new MongoClient(uri, {
 async function run() {
     try {
         // Connect the client to the server	(optional starting in v4.7)
-        await client.connect();
-
+        
         const usersCollection = client.db('assignment_10').collection('users');
         const itemsCollection = client.db('assignment_10').collection('items');
         const CraftItemsCollection = client.db('assignment_10').collection('craftItem');
+        const CategoriesItemsCollection = client.db('assignment_10').collection('subcategoryItem');
+
+        // for craft categories item
+        app.get('/categoriesItems', async (req, res) => {
+            const cursor = CategoriesItemsCollection.find();
+            const result = await cursor.toArray();
+            res.send(result);
+        })
 
         // for craft item
         app.get('/craftItems', async (req, res) => {
@@ -50,6 +57,7 @@ async function run() {
             const result = await cursor.toArray();
             res.send(result);
         })
+
 
         // for single craft item
         app.get('/craftItems/:id', async (req, res) => {
@@ -125,7 +133,7 @@ async function run() {
         console.log("Pinged your deployment. You successfully connected to MongoDB!");
     } finally {
         // Ensures that the client will close when you finish/error
-        // await client.close();
+        
     }
 }
 run().catch(console.dir);
