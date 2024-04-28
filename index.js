@@ -67,7 +67,7 @@ async function run() {
         })
 
 
-        // for single subcategory dat
+        // for single subcategory data
         app.get('/subcategory/:id', async (req, res) => {
             const id = req.params.id;
             const query = { _id: new ObjectId(id) }
