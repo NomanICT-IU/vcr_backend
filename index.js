@@ -23,9 +23,9 @@ const client = new MongoClient(uri, {
 
 async function run() {
     try {
-        // Connect the client to the server	(optional starting in v4.7)
-        
-        const usersCollection = client.db('assignment_10').collection('users');
+    
+        // Different Categories data item collection
+        // const usersCollection = client.db('assignment_10').collection('users');
         const itemsCollection = client.db('assignment_10').collection('items');
         const CraftItemsCollection = client.db('assignment_10').collection('craftItem');
         const CategoriesItemsCollection = client.db('assignment_10').collection('subcategoryItem');
@@ -52,12 +52,12 @@ async function run() {
             res.send(result);
         })
 
-        // for user
-        app.get('/users', async (req, res) => {
-            const cursor = usersCollection.find();
-            const result = await cursor.toArray();
-            res.send(result);
-        })
+        // // for user
+        // app.get('/users', async (req, res) => {
+        //     const cursor = usersCollection.find();
+        //     const result = await cursor.toArray();
+        //     res.send(result);
+        // })
 
         // for items
         app.get('/items', async (req, res) => {
@@ -66,8 +66,7 @@ async function run() {
             res.send(result);
         })
 
-
-        // for single subcategory data
+        // for single sub_category data
         app.get('/subcategory/:id', async (req, res) => {
             const id = req.params.id;
             const query = { _id: new ObjectId(id) }
@@ -92,13 +91,14 @@ async function run() {
         })
 
 
-        // for user
-        app.post('/users', async (req, res) => {
-            const newUsers = req.body;
-            console.log(newUsers);
-            const result = await usersCollection.insertOne(newUsers);
-            res.send(result);
-        })
+        // // for user
+        // app.post('/users', async (req, res) => {
+        //     const newUsers = req.body;
+        //     console.log(newUsers);
+        //     const result = await usersCollection.insertOne(newUsers);
+        //     res.send(result);
+        // })
+
 
         // for items
         app.post('/items', async (req, res) => {
@@ -148,13 +148,12 @@ async function run() {
         await client.db("admin").command({ ping: 1 });
         console.log("Pinged your deployment. You successfully connected to MongoDB!");
     } finally {
+
         // Ensures that the client will close when you finish/error
         
     }
 }
 run().catch(console.dir);
-
-
 
 app.get('/', (req, res) => {
     res.send('Art & Craft server is running')
